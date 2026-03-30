@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Reset básico */
+* {
+    /* Remove todas as margens padrão dos elementos */
+    margin: 0;
+    /* Remove todos os paddings padrão dos elementos */
+    padding: 0;
+    /* Faz com que width e height incluam padding e border, facilitando o cálculo de tamanhos */
+    box-sizing: border-box;
+}
+
+/* ============================================
+   VARIÁVEIS CSS - Tema Netflix
+   ============================================ */
+:root {
+    /* Tema DARK (padrão) */
+    --color-primary: #000000;
+    /* cor de fundo principal do layout (preto) */
+    --color-secondary: #141414;
+    /* cor secundária para gradientes e fundos escuros */
+    --color-accent: #e50914;
+    /* cor de destaque vermelha */
+    --color-text-primary: #ffffff;
+    /* cor principal do texto (branco) */
+    --color-text-secondary: #b3b3b3;
+    /* cor secundária do texto (cinza claro) */
+
+    /* Transições */
+    --transition-duration: 0.3s;
+    /* duração das animações */
+    --transition-timing: ease;
+    /* curva de tempo das transições */
+}
+
+/* Tema LIGHT */
+body.light-mode {
+    --color-primary: #ffffff;
+    --color-secondary: #f5f5f5;
+    --color-accent: #e50914;
+    --color-text-primary: #000000;
+    --color-text-secondary: #666666;
+}
+
+/* Corpo da página */
+body {
+    /* Define a família de fontes, priorizando Helvetica Neue e fallbacks */
+    font-family: 'Poppins', Helvetica, Arial, sans-serif;
+    /* Aplica um gradiente linear diagonal como fundo, de preto a cinza escuro */
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    /* Define a cor do texto como branco */
+    color: var(--color-text-primary);
+    /* Define a altura do corpo como 100% da altura da viewport */
+    height: 100vh;
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Centraliza horizontalmente */
+    justify-content: center;
+    /* Centraliza verticalmente */
+    align-items: center;
+    /* Esconde a barra de rolagem se o conteúdo exceder */
+    overflow: hidden;
+    /* Transições suaves para mudança de tema */
+    transition: background var(--transition-duration) var(--transition-timing),
+                color var(--transition-duration) var(--transition-timing);
+}
+
+main {
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Organiza os itens em coluna */
+    flex-direction: column;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+    /* Centraliza os itens verticalmente */
+    justify-content: center;
+    /* Define altura mínima como 100% da viewport */
+    min-height: 100vh;
+    /* Alinha o texto ao centro */
+    text-align: center;
+}
+
+/* ============================================
+   CABEÇALHO - Título principal da aplicação
+   ============================================ */
+.header-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+h1 {
+    /* Define o tamanho da fonte como 3rem (relativo ao tamanho base) */
+    font-size: 3rem;
+    /* Define o peso da fonte como 300 (leve) */
+    font-weight: 300;
+    /* Reduz o espaçamento entre letras para um efeito mais apertado */
+    letter-spacing: -0.05em;
+    /* Define a cor do texto como branco */
+    color: var(--color-text-primary);
+    /* Adiciona margem inferior de 50px */
+    margin: 0;
+    /* Transição suave para mudança de cor */
+    transition: color var(--transition-duration) var(--transition-timing);
+}
+
+/* Botão de alternar tema */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+    transition: transform var(--transition-duration) var(--transition-timing),
+                color var(--transition-duration) var(--transition-timing);
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.2) rotate(20deg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 5px;
+    border-radius: 50%;
+}
+
+.theme-toggle svg {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    transition: opacity var(--transition-duration) var(--transition-timing),
+                transform var(--transition-duration) var(--transition-timing);
+}
+
+.theme-toggle .sun-icon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.theme-toggle .moon-icon {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+}
+
+/* Mostrar icones apropriados em cada tema */
+body.light-mode .theme-toggle .sun-icon {
+    opacity: 0;
+    transform: scale(0) rotate(180deg);
+}
+
+body.light-mode .theme-toggle .moon-icon {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+section[aria-label="Perfis disponíveis"] {
+    /* Define a largura como 100% do container pai */
+    width: 100%;
+    /* Limita a largura máxima a 800px */
+    max-width: 800px;
+}
+
+nav.profiles {
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Centraliza os itens horizontalmente */
+    justify-content: center;
+    /* Define o espaçamento entre itens como 40px */
+    gap: 40px;
+    /* Permite que os itens quebrem para a próxima linha se necessário */
+    flex-wrap: wrap;
+}
+
+.profile {
+    /* Remove o sublinhado padrão dos links */
+    text-decoration: none;
+    /* Define a cor do texto como branco */
+    color: var(--color-text-primary);
+    /* Adiciona transição suave para transformações */
+    transition: transform 0.3s ease;
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Organiza os itens em coluna */
+    flex-direction: column;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+}
+
+.profile:hover {
+    /* Aumenta o tamanho do elemento em 10% no hover */
+    transform: scale(1.1);
+}
+
+
+
+figure {
+    /* Remove a margem padrão */
+    margin: 0;
+    /* Usa flexbox para layout */
+    display: flex;
+    /* Organiza os itens em coluna */
+    flex-direction: column;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+}
+
+img {
+    /* Define a largura como 150px */
+    width: 150px;
+    /* Define a altura como 150px */
+    height: 150px;
+    /* Arredonda as bordas para criar um círculo */
+    border-radius: 50%;
+    /* Ajusta a imagem para cobrir o espaço sem distorcer */
+    object-fit: cover;
+    /* Adiciona uma borda transparente de 3px */
+    border: 3px solid transparent;
+    /* Adiciona transição suave para a cor da borda */
+    transition: border-color 0.3s ease;
+    /* Adiciona margem inferior de 15px */
+    margin-bottom: 15px;
+}
+
+.profile:hover img {
+    /* Muda a cor da borda para vermelho no hover */
+    border-color: #e50914;
+}
+
+figcaption {
+    /* Define o tamanho da fonte como 1.2rem */
+    font-size: 1.2rem;
+    /* Define o peso da fonte como 400 (normal) */
+    font-weight: 400;
+    /* Define a cor do texto como cinza claro */
+    color: var(--color-text-secondary);
+    /* Adiciona transição suave para a cor */
+    transition: color 0.3s ease;
+}
+
+.profile:hover figcaption {
+    /* Muda a cor do texto para branco no hover */
+    color: var(--color-text-primary);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    h1 {
+        /* Reduz o tamanho da fonte para telas menores */
+        font-size: 2rem;
+    }
+
+    nav.profiles {
+        /* Reduz o espaçamento entre perfis para telas menores */
+        gap: 20px;
+    }
+
+    img {
+        /* Reduz a largura das imagens para telas menores */
+        width: 120px;
+        /* Reduz a altura das imagens para telas menores */
+        height: 120px;
+    }
+}

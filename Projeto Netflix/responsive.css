@@ -1,0 +1,83 @@
+/* Estilos responsivos adicionais para tema e mobile */
+
+/* ============================================
+   TABLET (até 768px)
+   ============================================ */
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: row; /* Mantém lado a lado em tablets */
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin: 0;
+        flex: 1;
+        text-align: center;
+    }
+
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+
+    .theme-toggle svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    nav.profiles {
+        gap: 20px;
+    }
+
+    img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ============================================
+   MOBILE (até 480px)
+   ============================================ */
+@media (max-width: 480px) {
+    .header-top {
+        flex-direction: column; /* Botão acima do título em mobile */
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        text-align: center;
+        margin: 0;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        align-self: center;
+    }
+
+    .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    nav.profiles {
+        gap: 15px;
+    }
+
+    img {
+        width: 100px;
+        height: 100px;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+}

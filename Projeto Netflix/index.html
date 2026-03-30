@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Brasil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <main>
+        <header class="header-top">
+            <h1>Quem está assistindo?</h1>
+            <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema" title="Dark/Light Mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+        <section aria-label="Perfis disponíveis">
+            <nav class="profiles">
+                <a href="#" class="profile">
+                    <figure>
+                        <img src="assets/Otávio.jpg" 
+                        data-parado="assets/Otávio.jpg" 
+                        data-animado="assets/Gif/Otavio.gif"
+                        alt="Otávio" class="imagem-perfil">
+                        <figcaption>Otávio</figcaption>
+                    </figure>
+                </a>
+                <a href="#" class="profile">
+                    <figure>
+                        <img src="assets/Thiago.jpg" 
+                        data-parado="assets/Thiago.jpg" 
+                        data-animado="assets/Gif/Thiago.gif"
+                        alt="Imagem de um boné azul" class="imagem-perfil">
+                        <figcaption>Tiago</figcaption>
+                    </figure>
+                </a>
+                <a href="#" class="profile">
+                    <figure>
+                        <img src="assets/Gabriel.jpg" 
+                        data-parado="assets/Gabriel.jpg" 
+                        data-animado="assets/Gif/Gabriel.gif"
+                        alt="Imagem de um boné azul" class="imagem-perfil">
+                        <figcaption>Gabriel</figcaption>
+                    </figure>
+                </a>
+                <a href="#" class="profile">
+                    <figure>
+                        <img src="assets/Davi.png" 
+                        data-parado="assets/Davi.png" 
+                        data-animado="assets/Gif/Davi.gif"
+                        alt="Imagem de um boné azul" class="imagem-perfil">
+                        <figcaption>Davi</figcaption>
+                    </figure>
+                </a>
+            </nav>
+
+            <div class="button">
+                <button class="btn-catalogo">
+                    <a href="catalogo.html">Catalogo</a>
+                </button>
+            </div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>
